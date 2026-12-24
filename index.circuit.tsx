@@ -1,17 +1,23 @@
+import { AO3400A } from "./imports/AO3400A/AO3400A"
 import { AO3401A } from "./imports/AO3401A/AO3401A"
 import { A_1N4148 } from "./imports/A_1N4148/A_1N4148"
 import { A_1N5408 } from "./imports/A_1N5408/A_1N5408"
+import { A_1N5819WS } from "./imports/A_1N5819WS/A_1N5819WS"
 import { A_1N5822 } from "./imports/A_1N5822/A_1N5822"
 import { BC547_TA_RANGE_200_450_ } from "./imports/BC547_TA_RANGE_200_450_/BC547_TA_RANGE_200_450_"
+import { BLM18AG601SN1D } from "./imports/BLM18AG601SN1D/BLM18AG601SN1D"
 import { CC1H104MC1FD3F6C10MF } from "./imports/CC1H104MC1FD3F6C10MF/CC1H104MC1FD3F6C10MF"
 import { ERS1CM471F12OT } from "./imports/ERS1CM471F12OT/ERS1CM471F12OT"
 import { IR333C_A } from "./imports/IR333C_A/IR333C_A"
+import { KF301_5_0_2P } from "./imports/KF301_5_0_2P/KF301_5_0_2P"
 import { KH_6X6X6H_STM } from "./imports/KH_6X6X6H_STM/KH_6X6X6H_STM"
 import { KS107M016D07RR0VH2FP0 } from "./imports/KS107M016D07RR0VH2FP0/KS107M016D07RR0VH2FP0"
 import { MF1_4W_100K_1__OT26 } from "./imports/MF1_4W_100K_1__OT26/MF1_4W_100K_1__OT26"
 import { MF1_4W_1K_1__ST52 } from "./imports/MF1_4W_1K_1__ST52/MF1_4W_1K_1__ST52"
+import { MPZ2012S601AT000 } from "./imports/MPZ2012S601AT000/MPZ2012S601AT000"
 import { P6KE18A_A0G } from "./imports/P6KE18A_A0G/P6KE18A_A0G"
 import { RD_1_4W_47R_J_T_B_A1 } from "./imports/RD_1_4W_47R_J_T_B_A1/RD_1_4W_47R_J_T_B_A1"
+import { SI4435DY_UMW_ } from "./imports/SI4435DY_UMW_/SI4435DY_UMW_"
 import { SMD1812_300C_30V } from "./imports/SMD1812_300C_30V/SMD1812_300C_30V"
 import { SS12D00G6 } from "./imports/SS12D00G6/SS12D00G6"
 import { USBLC6_2SC6 } from "./imports/USBLC6_2SC6/USBLC6_2SC6"
@@ -143,6 +149,31 @@ export default () => (
         pin2: "net.V3_3",
         pin3: "net.I2C_SDA",
         pin4: "net.I2C_SCL",
+      }}
+    />
+
+    {/* مقاومت‌های Pull-Up خارجی 4.7k گذرگاه I2C روی ریل V3_3 */}
+    <resistor
+      name="R_I2C_SDA"
+      resistance="4.7k"
+      footprint="0805"
+      pcbX={10}
+      pcbY={44.5}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.I2C_SDA",
+      }}
+    />
+
+    <resistor
+      name="R_I2C_SCL"
+      resistance="4.7k"
+      footprint="0805"
+      pcbX={14.5}
+      pcbY={44.5}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.I2C_SCL",
       }}
     />
 
@@ -315,15 +346,27 @@ export default () => (
     <IR333C_A name="D1" pcbX={-4} pcbY={64.5} pcbRotation={0} />
     <IR333C_A name="D2" pcbX={4} pcbY={64.5} pcbRotation={0} />
 
-    <BC547_TA_RANGE_200_450_
+    <AO3400A
       name="Q1"
       pcbX={13}
       pcbY={64.5}
       pcbRotation={0}
       connections={{
-        C: "net.IR_COL",
-        B: "net.IR_BASE",
-        E: "net.GND",
+        D: "net.IR_COL",
+        G: "net.IR_BASE",
+        S: "net.GND",
+      }}
+    />
+
+    <resistor
+      name="R_IR_PD"
+      resistance="100k"
+      footprint="0805"
+      pcbX={13}
+      pcbY={60}
+      connections={{
+        pin1: "net.IR_TX",
+        pin2: "net.GND",
       }}
     />
 
@@ -391,7 +434,7 @@ export default () => (
       pcbX={-23.5}
       pcbY={44.5}
       connections={{
-        pin1: "net.V3_3",
+        pin1: "net.V3_3_RF",
         pin2: "net.CC1101_CS",
       }}
     />
@@ -410,10 +453,47 @@ export default () => (
         pin2: "net.GND",
         pin3: "net.RAD_TX",
         pin4: "net.RAD_RX",
-        pin5: "net.PTT_TRIG",
+        pin5: "net.RAD_PTT",
         pin6: "net.V3_3_RF_SW",
         pin7: "net.RAD_MIC_FILT",
         pin8: "net.RAD_SPK",
+      }}
+    />
+
+    {/* Pull-Down پایه PD_EN ماژول رادیو + درایور Open-Drain ایزوله‌کننده PTT روی AO3400A */}
+    <resistor
+      name="R_PD_RAD"
+      resistance="10k"
+      footprint="0805"
+      pcbX={-18}
+      pcbY={28}
+      connections={{
+        pin1: "net.V3_3_RF_SW",
+        pin2: "net.GND",
+      }}
+    />
+
+    <resistor
+      name="R_PTT_PD"
+      resistance="100k"
+      footprint="0805"
+      pcbX={-18}
+      pcbY={24}
+      connections={{
+        pin1: "net.PTT_TRIG",
+        pin2: "net.GND",
+      }}
+    />
+
+    <AO3400A
+      name="Q_PTT"
+      pcbX={-18}
+      pcbY={20}
+      pcbRotation={0}
+      connections={{
+        G: "net.PTT_TRIG",
+        D: "net.RAD_PTT",
+        S: "net.GND",
       }}
     />
 
@@ -433,15 +513,13 @@ export default () => (
       }}
     />
 
-    <chip
+    <BLM18AG601SN1D
       name="FB_MIC"
-      footprint="0805"
-      pinLabels={{ pin1: "IN", pin2: "OUT" }}
       pcbX={-23.5}
       pcbY={32.5}
       connections={{
-        IN: "net.RAD_MIC_RAW",
-        OUT: "net.RAD_MIC_FILT",
+        pin1: "net.RAD_MIC_RAW",
+        pin2: "net.RAD_MIC_FILT",
       }}
     />
 
@@ -535,9 +613,9 @@ export default () => (
       pcbX={-31.5}
       pcbY={-24}
       pcbRotation={90}
-      pinLabels={["PTT_IO0", "GND"]}
+      pinLabels={["RAD_PTT", "GND"]}
       connections={{
-        pin1: "net.PTT_TRIG",
+        pin1: "net.RAD_PTT",
         pin2: "net.GND",
       }}
     />
@@ -635,16 +713,14 @@ export default () => (
       }}
     />
 
-    <chip
+    <MPZ2012S601AT000
       name="FB_RF"
-      footprint="axial_p0.3in"
-      pinLabels={{ pin1: "IN", pin2: "OUT" }}
       pcbX={22.5}
       pcbY={44}
       pcbRotation={90}
       connections={{
-        IN: "net.V3_3_RF_SW",
-        OUT: "net.V3_3_RF",
+        pin1: "net.V3_3_RF_SW",
+        pin2: "net.V3_3_RF",
       }}
     />
 
@@ -655,7 +731,7 @@ export default () => (
       pcbX={22.5}
       pcbY={35}
       connections={{
-        pin1: "net.V3_3",
+        pin1: "net.V3_3_RF",
         pin2: "net.NRF1_CS",
       }}
     />
@@ -687,7 +763,7 @@ export default () => (
       pcbX={22.5}
       pcbY={26}
       connections={{
-        pin1: "net.V3_3",
+        pin1: "net.V3_3_RF",
         pin2: "net.NRF2_CS",
       }}
     />
@@ -754,14 +830,20 @@ export default () => (
       }}
     />
 
-    <AO3401A
+    <SI4435DY_UMW_
       name="Q_PWR"
-      pcbX={23}
-      pcbY={-10}
+      pcbX={22}
+      pcbY={-11.8}
+      pcbRotation={0}
       connections={{
+        S1: "net.V_SYS_RAW",
+        S2: "net.V_SYS_RAW",
+        S3: "net.V_SYS_RAW",
         G: "net.PWR_GATE",
-        S: "net.V_SYS_RAW",
-        D: "net.V_SYS",
+        D1: "net.V_SYS",
+        D2: "net.V_SYS",
+        D3: "net.V_SYS",
+        D4: "net.V_SYS",
       }}
     />
 
@@ -769,8 +851,8 @@ export default () => (
       name="R_PWR_PU"
       resistance="100k"
       footprint="0805"
-      pcbX={23}
-      pcbY={-15}
+      pcbX={22}
+      pcbY={-18}
       connections={{
         pin1: "net.V_SYS_RAW",
         pin2: "net.PWR_GATE",
@@ -834,16 +916,12 @@ export default () => (
       }}
     />
 
-    {/* ورودی برق 12 ولت ماشین + فیوز 3A PTC + دیود شاتکی 1N5822 + دیود TVS 18V P6KE18A */}
-    <pinheader
+    {/* ورودی برق 12 ولت ماشین (ترمینال KF301-5.0-2P با فاصله ایمن از F_DC و پیچ گوشه) + فیوز 3A PTC + 1N5822 + P6KE18A */}
+    <KF301_5_0_2P
       name="J_DC_IN"
-      pinCount={2}
-      pitch="2.54mm"
-      gender="male"
-      pcbX={31.5}
-      pcbY={-59}
+      pcbX={30.5}
+      pcbY={-54.5}
       pcbRotation={90}
-      pinLabels={["DC_12V_IN", "GND"]}
       connections={{
         pin1: "net.DC_RAW_12V",
         pin2: "net.GND",
@@ -852,9 +930,9 @@ export default () => (
 
     <SMD1812_300C_30V
       name="F_DC"
-      pcbX={31.5}
-      pcbY={-51.5}
-      pcbRotation={90}
+      pcbX={25.5}
+      pcbY={-64.2}
+      pcbRotation={0}
       connections={{
         pin1: "net.DC_RAW_12V",
         pin2: "net.DC_FUSED_12V",
@@ -949,20 +1027,20 @@ export default () => (
       }}
     />
 
-    <BC547_TA_RANGE_200_450_
+    <AO3400A
       name="Q2"
       pcbX={0}
       pcbY={17.5}
       pcbRotation={0}
       connections={{
-        C: "net.ALERT_SINK",
-        B: "net.ALERT_BASE",
-        E: "net.GND",
+        D: "net.ALERT_SINK",
+        G: "net.ALERT_BASE",
+        S: "net.GND",
       }}
     />
 
     <A_1N4148 name="D_VIB" pcbX={0} pcbY={10.5} pcbRotation={0} />
-    <trace from=".D_VIB > .anode" to="net.VIB_NEG" />
+    <trace from=".D_VIB > .anode" to="net.ALERT_SINK" />
     <trace from=".D_VIB > .cathode" to="net.V3_3" />
 
     <pinheader
@@ -1044,11 +1122,11 @@ export default () => (
       }}
     />
 
-    <diode name="D_G_USB" footprint="0805" pcbX={-5.5} pcbY={-22} pcbRotation={0} />
+    <A_1N5819WS name="D_G_USB" pcbX={-5.5} pcbY={-22} pcbRotation={0} />
     <trace from=".D_G_USB > .anode" to="net.VUSB_CHG" />
     <trace from=".D_G_USB > .cathode" to="net.V_EXT_GATE" />
 
-    <diode name="D_G_DC" footprint="0805" pcbX={4.5} pcbY={-22} pcbRotation={0} />
+    <A_1N5819WS name="D_G_DC" pcbX={4.5} pcbY={-22} pcbRotation={0} />
     <trace from=".D_G_DC > .anode" to="net.V_EXT_5V" />
     <trace from=".D_G_DC > .cathode" to="net.V_EXT_GATE" />
 
@@ -1148,6 +1226,79 @@ export default () => (
 
     <trace from=".SW_BACK > .A" to="net.BTN_BACK" />
     <trace from=".SW_BACK > .C" to="net.GND" />
+
+    {/* مقاومت‌های Pull-Up خارجی 10k کلیدهای کنترلی در فضای خالی میان D-Pad و زیر کلیدهای OK/BACK */}
+    <resistor
+      name="R_PU_UP"
+      resistance="10k"
+      footprint="0805"
+      pcbX={-19}
+      pcbY={-43.8}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.BTN_UP",
+      }}
+    />
+
+    <resistor
+      name="R_PU_DOWN"
+      resistance="10k"
+      footprint="0805"
+      pcbX={-19}
+      pcbY={-50.2}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.BTN_DOWN",
+      }}
+    />
+
+    <resistor
+      name="R_PU_LEFT"
+      resistance="10k"
+      footprint="0805"
+      pcbX={-21.5}
+      pcbY={-47}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.BTN_LEFT",
+      }}
+    />
+
+    <resistor
+      name="R_PU_RIGHT"
+      resistance="10k"
+      footprint="0805"
+      pcbX={-16.5}
+      pcbY={-47}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.BTN_RIGHT",
+      }}
+    />
+
+    <resistor
+      name="R_PU_OK"
+      resistance="10k"
+      footprint="0805"
+      pcbX={15}
+      pcbY={-46}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.BTN_OK",
+      }}
+    />
+
+    <resistor
+      name="R_PU_BACK"
+      resistance="10k"
+      footprint="0805"
+      pcbX={3}
+      pcbY={-39.5}
+      connections={{
+        pin1: "net.V3_3",
+        pin2: "net.BTN_BACK",
+      }}
+    />
 
     {/* =====================================================================
         9. لبه پایین برد (پشت برد):
